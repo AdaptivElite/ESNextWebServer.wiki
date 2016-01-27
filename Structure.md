@@ -1,4 +1,4 @@
-##ES6Web library##
+##ESNextWeb library##
 
 **Connections:**
 Connections are created by the connection manager and assigned a session cookie. Each connection can be have session data stored in the connection object. (__TODO:__ Connections are not reaped currently and need to have a timeout to reap the connection for memory. )
