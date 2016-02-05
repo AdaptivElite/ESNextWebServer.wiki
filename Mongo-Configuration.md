@@ -2,7 +2,7 @@ ESNextWebServer comes with mongodb support preinstalled via the mongodb npm modu
 
 1. Edit the Service.es.js file that resides in you module (hello from scaffolding) as shown below. 
 
-    `let mongodb = require('mongodb').MongoClient;
+    let mongodb = require('mongodb').MongoClient;
 
     export class Service extends wsinclude( "base/ServiceBase" ){
 
@@ -33,7 +33,7 @@ ESNextWebServer comes with mongodb support preinstalled via the mongodb npm modu
         } );
       } );
     }
-}`
+}
 
 2. Examine the mongodb.connect function: 
 
