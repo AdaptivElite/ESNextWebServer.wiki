@@ -66,4 +66,4 @@ ESNextWebServer comes with mongodb support preinstalled via the mongodb npm modu
 
         }
 
-You should now have successfully inserted a record in your mongodb collection.
+When you run your application and visit this controllers route you should have successfully inserted a record in your mongodb collection.
