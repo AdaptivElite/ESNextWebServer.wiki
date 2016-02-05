@@ -2,41 +2,43 @@ ESNextWebServer comes with mongodb support preinstalled via the mongodb npm modu
 
 1. Edit the Service.es.js file that resides in you module (hello from scaffolding) as shown below. 
 
-    let mongodb = require('mongodb').MongoClient;
+        let mongodb = require('mongodb').MongoClient;
 
-    export class Service extends wsinclude( "base/ServiceBase" ){
+        export class Service extends wsinclude( "base/ServiceBase" ){
 
-    async _SetupService( ) {
+          async _SetupService( ) {
 
-    this.databases = {
-          "Mongo" : {
-            base : "MongoEntity",
-            lib : this._coreLibrary,
-            db : await this.ConnectMongo()
-          } };
+              this.databases = {
+                  "Mongo" : {
+                    base : "MongoEntity",
+                    lib : this._coreLibrary,
+                    db : await this.ConnectMongo()
+                  } };          
+                  }
 
-  }
 
-      ConnectMongo() {
-      return new Promise( ( resolve, reject ) => {
+              ConnectMongo() {
+              return new Promise( ( resolve, reject ) => {
+                mongodb.connect("mongodb://127.0.0.1:27017/dogdb", (err, db) => {
+                  if (err) {
+                    console.log("Mongo Database couldn't connect with error.");
+                    console.log(err);
+                    reject( err );
+                  }
+                  else {
+                    console.log("Mongo Database connected.");
+                    resolve( db );
+                  }
+
+                } );
+              } );
+            }
+        }
+
+2. Examine the mongodb.connect function, You may need to change the ip address:port/dbname for your mongo configuration.: 
+
         mongodb.connect("mongodb://127.0.0.1:27017/dogdb", (err, db) => {
-          if (err) {
-            console.log("Mongo Database couldn't connect with error.");
-            console.log(err);
-            reject( err );
-          }
-          else {
-            console.log("Mongo Database connected.");
-            resolve( db );
-          }
 
-        } );
-      } );
-    }
-}
+3. In your root/module/Hosts/Modules/module/Models folder create a Mongo folder, and inside that folder create a yourModel.es.js, in this example we will use Dog.es.js. Your folder hierarchy, with modified files highlighted should look similar to this:
 
-2. Examine the mongodb.connect function: 
-
-`mongodb.connect("mongodb://127.0.0.1:27017/dogdb", (err, db) => {`
-
-You may need to change the ip address:port/dbname for your mongo configuration.
+![hierarchy 1](http://www.corbinbrooks.com/ref/ESNextWebServer/hierarchy.PNG)
