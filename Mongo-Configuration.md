@@ -1,6 +1,6 @@
 ESNextWebServer comes with mongodb support preinstalled via the mongodb npm module https://www.npmjs.com/package/mongodb. To prepare your project for these steps you can follow the Quick Setup guide in the readme.
 
-1. Edit the Service.es.js file that resides in you module (hello from scaffolding) as shown below. 
+-1. Edit the Service.es.js file that resides in you module (hello from scaffolding) as shown below. 
 
         let mongodb = require('mongodb').MongoClient;
 
@@ -35,15 +35,15 @@ ESNextWebServer comes with mongodb support preinstalled via the mongodb npm modu
             }
         }
 
-2. Examine the mongodb.connect function, You may need to change the ip address:port/dbname for your mongo configuration.: 
+-2. Examine the mongodb.connect function, You may need to change the ip address:port/dbname for your mongo configuration.: 
 
         mongodb.connect("mongodb://127.0.0.1:27017/dogdb", (err, db) => {
 
-3. In your root/module/Hosts/Modules/module/Models folder create a Mongo folder, and inside that folder create a yourModel.es.js, in this example we will use Dog.es.js. Your folder hierarchy, with the files that will be modified in these steps highlighted should look similar to this:
+-3. In your root/module/Hosts/Modules/module/Models folder create a Mongo folder, and inside that folder create a yourModel.es.js, in this example we will use Dog.es.js. Your folder hierarchy, with the files that will be modified in these steps highlighted should look similar to this:
 
 ![hierarchy 1](http://www.corbinbrooks.com/ref/ESNextWebServer/hierarchy.PNG)
 
-4. Edit your model (Dog.es.js) with the following code:
+-4. Edit your model (Dog.es.js) with the following code:
 
         export class Dog extends wsinclude( "base/model/MongoEntity" ){
 
@@ -52,7 +52,7 @@ ESNextWebServer comes with mongodb support preinstalled via the mongodb npm modu
           }
         }
 
-5. You are now ready to work with your Mongo model using Find, Count, FindOne, Insert, Remove, Drop, and Update commands. For example, edit your controller at root/module/Hosts/Modules/module/Controllers/yourController (ie HelloWorld.es.js):
+-5. You are now ready to work with your Mongo model using Find, Count, FindOne, Insert, Remove, Drop, and Update commands. For example, edit your controller at root/module/Hosts/Modules/module/Controllers/yourController (ie HelloWorld.es.js):
 
         export class HelloWorld extends wsinclude( "base/ControllerBase" ){
 
