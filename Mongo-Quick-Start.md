@@ -41,7 +41,7 @@ ESNextWebServer comes with mongodb support preinstalled via the mongodb npm modu
 
 -3. In your root/module/Hosts/Modules/module/Models folder create a Mongo folder, and inside that folder create a yourModel.es.js, in this example we will use Dog.es.js. Your folder hierarchy, with the files that will be modified in these steps highlighted should look similar to this:
 
-![hierarchy 1](http://www.corbinbrooks.com/ref/ESNextWebServer/hierarchy.PNG)
+![hierarchy 1](http://advantasol.com/ref/ESNextWebServer/hierarchy.PNG)
 
 -4. Edit your model (Dog.es.js) with the following code:
 
